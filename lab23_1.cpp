@@ -20,20 +20,61 @@ string toUpperStr(string x){
     return y;
 }
 
-void importDataFromFile(){
+void importDataFromFile(string filename, vector<string> &names, vector<int> &scores, vector<char> &grades){
+ifstream source(filename);
+    string line;
+    while(getline(source, line)){
+        char name[100];
+        int s1, s2, s3;
+        sscanf(line.c_str(), "%[^:]: %d %d %d", name, &s1, &s2, &s3);
+        int totalScore = s1 + s2 + s3;
+        names.push_back(name);
+        scores.push_back(totalScore);
+        grades.push_back(score2grade(totalScore));
+        }
+    }
 
+
+void getCommand(string &command, string &key){
+string input;
+    cout << "Please input your command: " << endl;
+    getline(cin, input);
+    
+    size_t pos = input.find_first_of(" ");
+    if(pos != string::npos){
+        command = input.substr(0, pos);
+        key = input.substr(pos + 1);
+    } else {
+        command = input;
+        key = "";
+    }
 }
 
-void getCommand(){
-
+void searchName(vector<string> names, vector<int> scores, vector<char> grades, string key){
+bool found = false;
+    cout << "---------------------------------\n";
+    for(unsigned int i = 0; i < names.size(); i++){
+        if(toUpperStr(names[i]) == key){
+            cout << names[i] << "'s score = " << scores[i] << "\n";
+            cout << names[i] << "'s grade = " << grades[i] << "\n";
+            found = true;
+        }
 }
-
-void searchName(){
-
+if(!found) cout << "Cannot found.\n";
+    cout << "---------------------------------\n";
 }
-
-void searchGrade(){
-
+void searchGrade(vector<string> names, vector<int> scores, vector<char> grades, string key){
+bool found = false;
+    cout << "---------------------------------\n";
+    for(unsigned int i = 0; i < grades.size(); i++){
+        string g(1, grades[i]);
+        if(toUpperStr(g) == key){
+            cout << names[i] << " (" << scores[i] << ")\n";
+            found = true;
+        }
+    }
+    if(!found) cout << "Cannot found.\n";
+    cout << "---------------------------------\n";
 }
 
 
